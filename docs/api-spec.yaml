@@ -1,0 +1,367 @@
+openapi: 3.0.3
+info:
+  title: Bible Méditation RAG API
+  description: |
+    API REST pour l'application de méditation biblique avec architecture RAG.
+
+    ## Fonctionnalités
+    - Ingestion de documents bibliques (TXT, PDF, CSV, JSON)
+    - Recherche sémantique dans les Écritures
+    - Chat conversationnel avec RAG
+    - Support multi-provider LLM (OpenAI, Gemini, OpenRouter)
+  version: 0.1.0
+  contact:
+    email: support@example.com
+
+servers:
+  - url: http://localhost:8000
+    description: Serveur de développement local
+  - url: https://api.example.com
+    description: Serveur de production
+
+tags:
+  - name: Health
+    description: Santé et métriques
+  - name: Ingestion
+    description: Upload et ingestion de documents
+  - name: Search
+    description: Recherche sémantique
+  - name: Chat
+    description: Chat conversationnel avec RAG
+
+paths:
+  /:
+    get:
+      summary: Root endpoint
+      tags: [Health]
+      responses:
+        '200':
+          description: Message de bienvenue
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  message:
+                    type: string
+                  version:
+                    type: string
+                  docs:
+                    type: string
+                  health:
+                    type: string
+
+  /health:
+    get:
+      summary: Health check
+      tags: [Health]
+      responses:
+        '200':
+          description: État de santé de l'application
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                    example: healthy
+                  app_name:
+                    type: string
+                  version:
+                    type: string
+                  llm_provider:
+                    type: string
+                  vector_db_type:
+                    type: string
+
+  /metrics:
+    get:
+      summary: Métriques de l'application
+      tags: [Health]
+      parameters:
+        - name: collection_name
+          in: query
+          schema:
+            type: string
+            default: bible_verses
+      responses:
+        '200':
+          description: Métriques et statistiques
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  status:
+                    type: string
+                  collection:
+                    type: object
+                  config:
+                    type: object
+
+  /ingest/upload:
+    post:
+      summary: Upload et ingestion de fichier
+      tags: [Ingestion]
+      parameters:
+        - name: collection_name
+          in: query
+          schema:
+            type: string
+            default: bible_verses
+      requestBody:
+        required: true
+        content:
+          multipart/form-data:
+            schema:
+              type: object
+              properties:
+                file:
+                  type: string
+                  format: binary
+      responses:
+        '200':
+          description: Ingestion réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResponse'
+        '400':
+          description: Format de fichier non supporté
+        '500':
+          description: Erreur serveur
+
+  /ingest/file:
+    post:
+      summary: Ingestion depuis chemin local
+      tags: [Ingestion]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                file_path:
+                  type: string
+                collection_name:
+                  type: string
+                  default: bible_verses
+      responses:
+        '200':
+          description: Ingestion réussie
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/IngestResponse'
+        '404':
+          description: Fichier non trouvé
+
+  /search/:
+    post:
+      summary: Recherche sémantique
+      tags: [Search]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SearchRequest'
+      responses:
+        '200':
+          description: Résultats de recherche
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+
+    get:
+      summary: Recherche sémantique (GET)
+      tags: [Search]
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+          description: Requête de recherche
+        - name: top_k
+          in: query
+          schema:
+            type: integer
+            default: 5
+        - name: collection_name
+          in: query
+          schema:
+            type: string
+            default: bible_verses
+      responses:
+        '200':
+          description: Résultats de recherche
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SearchResponse'
+
+  /chat/:
+    post:
+      summary: Chat avec RAG
+      tags: [Chat]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Réponse du chat ou streaming
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ChatResponse'
+            text/plain:
+              schema:
+                type: string
+                description: Streaming de réponse (si stream=true)
+
+  /chat/stream:
+    post:
+      summary: Chat avec RAG (streaming)
+      tags: [Chat]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ChatRequest'
+      responses:
+        '200':
+          description: Streaming de réponse
+          content:
+            text/plain:
+              schema:
+                type: string
+
+components:
+  schemas:
+    IngestResponse:
+      type: object
+      properties:
+        success:
+          type: boolean
+        documents_processed:
+          type: integer
+        chunks_created:
+          type: integer
+        document_ids:
+          type: array
+          items:
+            type: string
+        collection_name:
+          type: string
+
+    SearchRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          example: "passages sur l'amour de Dieu"
+        top_k:
+          type: integer
+          default: 5
+        collection_name:
+          type: string
+          default: bible_verses
+        filter_metadata:
+          type: object
+          additionalProperties: true
+
+    SearchResponse:
+      type: object
+      properties:
+        query:
+          type: string
+        results:
+          type: array
+          items:
+            $ref: '#/components/schemas/SearchResultItem'
+        count:
+          type: integer
+
+    SearchResultItem:
+      type: object
+      properties:
+        content:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+        score:
+          type: number
+          format: float
+
+    ChatRequest:
+      type: object
+      required:
+        - query
+      properties:
+        query:
+          type: string
+          example: "Comment puis-je grandir dans la foi?"
+        collection_name:
+          type: string
+          default: bible_verses
+        conversation_history:
+          type: array
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+                enum: [system, user, assistant]
+              content:
+                type: string
+        system_prompt:
+          type: string
+        stream:
+          type: boolean
+          default: false
+
+    ChatResponse:
+      type: object
+      properties:
+        answer:
+          type: string
+        sources:
+          type: array
+          items:
+            $ref: '#/components/schemas/SourceItem'
+        model:
+          type: string
+        usage:
+          type: object
+          properties:
+            prompt_tokens:
+              type: integer
+            completion_tokens:
+              type: integer
+            total_tokens:
+              type: integer
+
+    SourceItem:
+      type: object
+      properties:
+        index:
+          type: integer
+        content:
+          type: string
+        metadata:
+          type: object
+          additionalProperties: true
+        score:
+          type: number
+          format: float

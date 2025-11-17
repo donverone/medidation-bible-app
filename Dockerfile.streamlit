@@ -1,0 +1,27 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Installer les dépendances système
+RUN apt-get update && apt-get install -y \
+    gcc \
+    g++ \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copier et installer les requirements
+COPY requirements.txt .
+RUN pip install --no-cache-dir --upgrade pip && \
+    pip install --no-cache-dir -r requirements.txt
+
+# Copier l'application
+COPY streamlit_app.py .
+COPY backend ./backend
+
+# Créer les répertoires nécessaires
+RUN mkdir -p ./temp_uploads ./chroma_db ./faiss_index
+
+# Exposer le port Streamlit
+EXPOSE 8501
+
+# Commande de démarrage
+CMD ["streamlit", "run", "streamlit_app.py", "--server.port=8501", "--server.address=0.0.0.0"]

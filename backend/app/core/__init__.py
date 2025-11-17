@@ -1,0 +1,1 @@
+"""Core configuration et utilitaires"""
