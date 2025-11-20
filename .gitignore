@@ -80,3 +80,13 @@ Thumbs.db
 
 # Streamlit
 .streamlit/
+
+# Jupyter Notebook
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+*/.ipynb_checkpoints/*
+
+# Notebook data
+data/conversation_history.json
+data/chroma_db/
+data/faiss_index/

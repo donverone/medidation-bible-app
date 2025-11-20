@@ -1,0 +1,233 @@
+# Exemple de Fichier Bible - Format TXT
+# Ce fichier contient quelques versets d'exemple pour tester le système RAG
+
+# ==============================================================================
+# GENÈSE
+# ==============================================================================
+
+Livre: Genèse
+Chapitre: 1
+Verset: 1
+Au commencement, Dieu créa les cieux et la terre.
+
+Livre: Genèse
+Chapitre: 1
+Verset: 2
+La terre était informe et vide: il y avait des ténèbres à la surface de l'abîme, et l'esprit de Dieu se mouvait au-dessus des eaux.
+
+Livre: Genèse
+Chapitre: 1
+Verset: 3
+Dieu dit: Que la lumière soit! Et la lumière fut.
+
+# ==============================================================================
+# JEAN
+# ==============================================================================
+
+Livre: Jean
+Chapitre: 3
+Verset: 16
+Car Dieu a tant aimé le monde qu'il a donné son Fils unique, afin que quiconque croit en lui ne périsse point, mais qu'il ait la vie éternelle.
+
+Livre: Jean
+Chapitre: 1
+Verset: 1
+Au commencement était la Parole, et la Parole était avec Dieu, et la Parole était Dieu.
+
+Livre: Jean
+Chapitre: 14
+Verset: 6
+Jésus lui dit: Je suis le chemin, la vérité, et la vie. Nul ne vient au Père que par moi.
+
+# ==============================================================================
+# 1 CORINTHIENS
+# ==============================================================================
+
+Livre: 1 Corinthiens
+Chapitre: 13
+Verset: 4
+La charité est patiente, elle est pleine de bonté; la charité n'est point envieuse; la charité ne se vante point, elle ne s'enfle point d'orgueil,
+
+Livre: 1 Corinthiens
+Chapitre: 13
+Verset: 5
+elle ne fait rien de malhonnête, elle ne cherche point son intérêt, elle ne s'irrite point, elle ne soupçonne point le mal,
+
+Livre: 1 Corinthiens
+Chapitre: 13
+Verset: 6
+elle ne se réjouit point de l'injustice, mais elle se réjouit de la vérité;
+
+Livre: 1 Corinthiens
+Chapitre: 13
+Verset: 7
+elle excuse tout, elle croit tout, elle espère tout, elle supporte tout.
+
+Livre: 1 Corinthiens
+Chapitre: 13
+Verset: 13
+Maintenant donc ces trois choses demeurent: la foi, l'espérance, la charité; mais la plus grande de ces choses, c'est la charité.
+
+# ==============================================================================
+# PSAUMES
+# ==============================================================================
+
+Livre: Psaumes
+Chapitre: 23
+Verset: 1
+L'Éternel est mon berger: je ne manquerai de rien.
+
+Livre: Psaumes
+Chapitre: 23
+Verset: 2
+Il me fait reposer dans de verts pâturages, Il me dirige près des eaux paisibles.
+
+Livre: Psaumes
+Chapitre: 23
+Verset: 3
+Il restaure mon âme, Il me conduit dans les sentiers de la justice, A cause de son nom.
+
+Livre: Psaumes
+Chapitre: 23
+Verset: 4
+Quand je marche dans la vallée de l'ombre de la mort, Je ne crains aucun mal, car tu es avec moi: Ta houlette et ton bâton me rassurent.
+
+Livre: Psaumes
+Chapitre: 119
+Verset: 105
+Ta parole est une lampe à mes pieds, Et une lumière sur mon sentier.
+
+# ==============================================================================
+# PHILIPPIENS
+# ==============================================================================
+
+Livre: Philippiens
+Chapitre: 4
+Verset: 6
+Ne vous inquiétez de rien; mais en toute chose faites connaître vos besoins à Dieu par des prières et des supplications, avec des actions de grâces.
+
+Livre: Philippiens
+Chapitre: 4
+Verset: 7
+Et la paix de Dieu, qui surpasse toute intelligence, gardera vos cœurs et vos pensées en Jésus Christ.
+
+Livre: Philippiens
+Chapitre: 4
+Verset: 13
+Je puis tout par celui qui me fortifie.
+
+# ==============================================================================
+# ROMAINS
+# ==============================================================================
+
+Livre: Romains
+Chapitre: 8
+Verset: 28
+Nous savons, du reste, que toutes choses concourent au bien de ceux qui aiment Dieu, de ceux qui sont appelés selon son dessein.
+
+Livre: Romains
+Chapitre: 12
+Verset: 2
+Ne vous conformez pas au siècle présent, mais soyez transformés par le renouvellement de l'intelligence, afin que vous discerniez quelle est la volonté de Dieu, ce qui est bon, agréable et parfait.
+
+# ==============================================================================
+# MATTHIEU
+# ==============================================================================
+
+Livre: Matthieu
+Chapitre: 6
+Verset: 9
+Voici donc comment vous devez prier: Notre Père qui es aux cieux! Que ton nom soit sanctifié;
+
+Livre: Matthieu
+Chapitre: 6
+Verset: 10
+que ton règne vienne; que ta volonté soit faite sur la terre comme au ciel.
+
+Livre: Matthieu
+Chapitre: 6
+Verset: 33
+Cherchez premièrement le royaume et la justice de Dieu; et toutes ces choses vous seront données par-dessus.
+
+Livre: Matthieu
+Chapitre: 28
+Verset: 19
+Allez, faites de toutes les nations des disciples, les baptisant au nom du Père, du Fils et du Saint Esprit,
+
+Livre: Matthieu
+Chapitre: 28
+Verset: 20
+et enseignez-leur à observer tout ce que je vous ai prescrit. Et voici, je suis avec vous tous les jours, jusqu'à la fin du monde.
+
+# ==============================================================================
+# ÉPHÉSIENS
+# ==============================================================================
+
+Livre: Éphésiens
+Chapitre: 2
+Verset: 8
+Car c'est par la grâce que vous êtes sauvés, par le moyen de la foi. Et cela ne vient pas de vous, c'est le don de Dieu.
+
+Livre: Éphésiens
+Chapitre: 2
+Verset: 9
+Ce n'est point par les œuvres, afin que personne ne se glorifie.
+
+Livre: Éphésiens
+Chapitre: 6
+Verset: 10
+Au reste, fortifiez-vous dans le Seigneur, et par sa force toute-puissante.
+
+# ==============================================================================
+# PROVERBES
+# ==============================================================================
+
+Livre: Proverbes
+Chapitre: 3
+Verset: 5
+Confie-toi en l'Éternel de tout ton cœur, Et ne t'appuie pas sur ta sagesse;
+
+Livre: Proverbes
+Chapitre: 3
+Verset: 6
+Reconnais-le dans toutes tes voies, Et il aplanira tes sentiers.
+
+Livre: Proverbes
+Chapitre: 22
+Verset: 6
+Instruis l'enfant selon la voie qu'il doit suivre; Et quand il sera vieux, il ne s'en détournera pas.
+
+# ==============================================================================
+# HÉBREUX
+# ==============================================================================
+
+Livre: Hébreux
+Chapitre: 11
+Verset: 1
+Or la foi est une ferme assurance des choses qu'on espère, une démonstration de celles qu'on ne voit pas.
+
+Livre: Hébreux
+Chapitre: 13
+Verset: 8
+Jésus Christ est le même hier, aujourd'hui, et éternellement.
+
+# ==============================================================================
+# JACQUES
+# ==============================================================================
+
+Livre: Jacques
+Chapitre: 1
+Verset: 5
+Si quelqu'un d'entre vous manque de sagesse, qu'il la demande à Dieu, qui donne à tous simplement et sans reproche, et elle lui sera donnée.
+
+Livre: Jacques
+Chapitre: 4
+Verset: 7
+Soumettez-vous donc à Dieu; résistez au diable, et il fuira loin de vous.
+
+# ==============================================================================
+# FIN DU FICHIER EXEMPLE
+# ==============================================================================
+
+# Note: Ce fichier contient seulement quelques versets d'exemple.
+# Pour un système complet, ajoutez des fichiers Bible complets en PDF ou DOCX.
